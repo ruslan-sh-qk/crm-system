@@ -2,5 +2,18 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": []
+  "references": [
+    {
+      "path": "./apps/users-service"
+    },
+    {
+      "path": "./libs/kafka"
+    },
+    {
+      "path": "./libs/redis"
+    },
+    {
+      "path": "./libs/queue"
+    }
+  ]
 }
