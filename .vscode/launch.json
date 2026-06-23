@@ -6,20 +6,13 @@
       "request": "launch",
       "name": "Debug @crm-system/users-service with Nx",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "exec",
-        "nx",
-        "serve",
-        "@crm-system/users-service"
-      ],
+      "runtimeArgs": ["exec", "nx", "serve", "@crm-system/users-service"],
       "env": {
         "NODE_OPTIONS": "--inspect=9229"
       },
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
-      "skipFiles": [
-        "<node_internals>/**"
-      ],
+      "skipFiles": ["<node_internals>/**"],
       "sourceMaps": true,
       "outFiles": [
         "${workspaceFolder}/apps/users-service/dist/**/*.(m|c|)js",

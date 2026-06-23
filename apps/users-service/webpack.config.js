@@ -4,8 +4,8 @@ const { join } = require('path');
 module.exports = {
   resolve: {
     alias: {
-      '@crm-system/kafka': join(__dirname, '../../libs/kafka/src/index.ts')
-    }
+      '@crm-system/kafka': join(__dirname, '../../libs/kafka/src/index.ts'),
+    },
   },
   output: {
     path: join(__dirname, 'dist'),
@@ -20,12 +20,11 @@ module.exports = {
       compiler: 'tsc',
       main: './src/main.ts',
       tsConfig: './tsconfig.app.json',
-      assets: ["./src/assets"],
+      assets: ['./src/assets'],
       optimization: false,
       outputHashing: 'none',
       generatePackageJson: false,
       sourceMap: true,
-    })
+    }),
   ],
-
 };

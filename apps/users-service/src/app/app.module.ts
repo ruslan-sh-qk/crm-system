@@ -1,4 +1,3 @@
-
 import { CrmSystemKafkaModule } from '@crm-system/kafka';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';

@@ -3,7 +3,7 @@ services:
     image: apache/kafka:4.3.0
     container_name: kafka
     ports:
-      - "9092:9092" # host -> Kafka
+      - '9092:9092' # host -> Kafka
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -28,7 +28,7 @@ services:
     image: provectuslabs/kafka-ui:latest
     container_name: kafka-ui
     ports:
-      - "8080:8080"
+      - '8080:8080'
     depends_on:
       - kafka
     environment:
