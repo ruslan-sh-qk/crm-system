@@ -1,1 +1,1 @@
-export * from './lib/queue.module';
+export { CrmSystemQueueModule } from './lib/queue.module';

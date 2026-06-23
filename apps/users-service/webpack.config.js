@@ -5,6 +5,8 @@ module.exports = {
   resolve: {
     alias: {
       '@crm-system/kafka': join(__dirname, '../../libs/kafka/src/index.ts'),
+      '@crm-system/redis': join(__dirname, '../../libs/redis/src/index.ts'),
+      '@crm-system/queue': join(__dirname, '../../libs/queue/src/index.ts'),
     },
   },
   output: {

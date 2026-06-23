@@ -9,7 +9,9 @@
     "target": "es2021",
     "baseUrl": "../..",
     "paths": {
-      "@crm-system/kafka": ["libs/kafka/src/index.ts"]
+      "@crm-system/kafka": ["libs/kafka/src/index.ts"],
+      "@crm-system/redis": ["libs/redis/src/index.ts"],
+      "@crm-system/queue": ["libs/queue/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],
@@ -27,6 +29,12 @@
   "references": [
     {
       "path": "../../libs/kafka/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/redis/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/queue/tsconfig.lib.json"
     }
   ]
 }

@@ -11,11 +11,8 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
           imports: [ConfigModule],
           inject: [ConfigService],
           useFactory: (configService: ConfigService) => {
-            const clientId =
-              configService.getOrThrow<string>('KAFKA_CLIENT_ID');
-            const brokers = configService
-              .getOrThrow<string>('KAFKA_BROKERS')
-              .split(',');
+            const clientId = configService.getOrThrow<string>('KAFKA_CLIENT_ID');
+            const brokers = configService.getOrThrow<string>('KAFKA_BROKERS').split(',');
 
             return {
               transport: Transport.KAFKA,

@@ -1,1 +1,1 @@
-export * from './lib/redis.module';
+export { CrmSystemRedisModule } from './lib/redis.module';

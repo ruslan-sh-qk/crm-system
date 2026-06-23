@@ -1,11 +1,14 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientKafka } from '@nestjs/microservices';
+import Redis from 'ioredis';
+import { JobProducerService } from './job.producer.service';
 
 @Injectable()
 export class AppService implements OnModuleInit {
   constructor(
-    @Inject('KAFKA_SERVICE')
-    private readonly kafkaClient: ClientKafka,
+    @Inject('KAFKA_SERVICE') private readonly kafkaClient: ClientKafka,
+    @Inject('REDIS_CLIENT') private readonly redisClient: Redis,
+    private readonly jobProducer: JobProducerService,
   ) {}
 
   async onModuleInit() {
@@ -14,5 +17,9 @@ export class AppService implements OnModuleInit {
       userId: '123',
       email: 'test@gmail.com',
     });
+
+    await this.redisClient.set('hello', JSON.stringify({ test: 1 }));
+
+    await this.jobProducer.addNotification({ hello: 'world' });
   }
 }
