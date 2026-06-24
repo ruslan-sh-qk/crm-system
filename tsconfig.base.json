@@ -20,7 +20,9 @@
     "paths": {
       "@crm-system/kafka": ["libs/kafka/src/index.ts"],
       "@crm-system/redis": ["libs/redis/src/index.ts"],
-      "@crm-system/queue": ["libs/queue/src/index.ts"]
+      "@crm-system/queue": ["libs/queue/src/index.ts"],
+      "@crm-system/database": ["libs/database/src/index.ts"],
+      "@crm-system/shared-utils": ["libs/shared/utils/src/index.ts"]
     }
   }
 }

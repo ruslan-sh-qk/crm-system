@@ -2,3 +2,12 @@ packages:
   - 'packages/*'
   - 'apps/*'
   - 'libs/*'
+  - 'libs/shared/*'
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: false
+  less: true
+  msgpackr-extract: true
+  nx: true
+  unrs-resolver: true

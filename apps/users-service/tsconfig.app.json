@@ -11,7 +11,8 @@
     "paths": {
       "@crm-system/kafka": ["libs/kafka/src/index.ts"],
       "@crm-system/redis": ["libs/redis/src/index.ts"],
-      "@crm-system/queue": ["libs/queue/src/index.ts"]
+      "@crm-system/queue": ["libs/queue/src/index.ts"],
+      "@crm-system/database": ["libs/database/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],
@@ -35,6 +36,9 @@
     },
     {
       "path": "../../libs/queue/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/database/tsconfig.lib.json"
     }
   ]
 }

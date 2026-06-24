@@ -7,6 +7,8 @@ module.exports = {
       '@crm-system/kafka': join(__dirname, '../../libs/kafka/src/index.ts'),
       '@crm-system/redis': join(__dirname, '../../libs/redis/src/index.ts'),
       '@crm-system/queue': join(__dirname, '../../libs/queue/src/index.ts'),
+      '@crm-system/database': join(__dirname, '../../libs/database/src/index.ts'),
+      '@crm-system/shared-utils': join(__dirname, '../../libs/shared/utils/src/index.ts'),
     },
   },
   output: {

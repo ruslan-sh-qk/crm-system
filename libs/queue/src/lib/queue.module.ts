@@ -1,3 +1,4 @@
+import { JOB_QUEUE } from '@crm-system/shared-utils';
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -17,7 +18,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       }),
     }),
     BullModule.registerQueue({
-      name: 'JOB_QUEUE',
+      name: JOB_QUEUE,
     }),
   ],
   exports: [BullModule],

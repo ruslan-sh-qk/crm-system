@@ -34,12 +34,14 @@ services:
     environment:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9093
-      
-      
+
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - '6379:6379'   
+      
+include:
+  - docker-compose.dbs.yml    
 
 volumes:
   kafka-data:

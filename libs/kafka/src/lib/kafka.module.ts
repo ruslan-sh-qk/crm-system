@@ -1,3 +1,4 @@
+import { KAFKA_SERVICE } from '@crm-system/shared-utils';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ClientsModule, Transport } from '@nestjs/microservices';
@@ -7,7 +8,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
     ClientsModule.registerAsync({
       clients: [
         {
-          name: 'KAFKA_SERVICE',
+          name: KAFKA_SERVICE,
           imports: [ConfigModule],
           inject: [ConfigService],
           useFactory: (configService: ConfigService) => {
