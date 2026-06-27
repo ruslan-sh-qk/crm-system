@@ -1,15 +1,5 @@
+import { getRequiredEnv } from '../../libs/shared/utils'; // TODO: should be changed to general approach
 import { defineConfig } from 'drizzle-kit';
-import * as process from 'node:process';
-
-function getRequiredEnv(key: string): string {
-  const value = process.env[key];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${key}`);
-  }
-
-  return value;
-}
 
 function buildDatabaseUrl() {
   const host = getRequiredEnv('DB_HOST');
