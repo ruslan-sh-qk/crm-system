@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "serve:users": "nx serve users-service",
+    "serve:users": "nx serve users",
     "format": "prettier --write .",
     "prepare": "husky"
   },

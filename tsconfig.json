@@ -4,9 +4,6 @@
   "files": [],
   "references": [
     {
-      "path": "./apps/users-service"
-    },
-    {
       "path": "./libs/kafka"
     },
     {
@@ -20,6 +17,9 @@
     },
     {
       "path": "./libs/shared/utils"
+    },
+    {
+      "path": "./apps/users"
     }
   ]
 }

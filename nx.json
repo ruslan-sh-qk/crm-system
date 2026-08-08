@@ -52,7 +52,7 @@
       "options": {
         "targetName": "test"
       },
-      "exclude": ["apps/users-service-e2e/**/*"]
+      "exclude": ["apps/users-e2e/**/*"]
     }
   ],
   "targetDefaults": {

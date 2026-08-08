@@ -163,7 +163,7 @@ importers:
         specifier: ^5.1.4
         version: 5.1.4(webpack@5.107.2)
 
-  apps/users-service:
+  apps/users:
     dependencies:
       '@nestjs/common':
         specifier: ^11.0.0
