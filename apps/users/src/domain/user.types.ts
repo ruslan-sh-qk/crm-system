@@ -1,4 +1,4 @@
-import { UserStatus } from '@domain/user.model';
+import { TUserStatus } from '@domain/user.model';
 
 export type UserModelProps = {
   id: string;
@@ -6,7 +6,7 @@ export type UserModelProps = {
   email: string;
   password: string;
   confirmed: boolean;
-  status: UserStatus;
+  status: TUserStatus;
 };
 
 export type TCreateUser = Omit<UserModelProps, 'id'>;

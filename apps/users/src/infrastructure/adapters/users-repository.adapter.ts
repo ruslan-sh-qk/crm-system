@@ -1,30 +1,24 @@
-import { UserRepositoryPort } from '@application/user.repository.port';
+import { UserRepositoryPort } from '@application/ports/user.repository.port';
 import { DB_CONNECTION } from '@crm-system/shared-utils';
 import { UserModel } from '@domain/user.model';
-import { UserPersistenceMapper } from '@infrastructure/user-persistence.mapper';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { UserPersistenceMapper } from '@infrastructure/mappers/user-persistence.mapper';
+import { TSchema, users } from '@infrastructure/users.schema';
+
+import { Inject, Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { TSchema, users } from './users.schema';
 
 @Injectable()
-export class UsersRepository implements UserRepositoryPort {
+export class UsersRepositoryAdapter implements UserRepositoryPort {
   constructor(@Inject(DB_CONNECTION) private readonly db: NodePgDatabase<TSchema>) {}
 
-  async getOne(id: string): Promise<UserModel> {
-    const entityUser = await this.db.query.users.findFirst({
+  async getById(id: string): Promise<UserModel | undefined> {
+    return this.db.query.users.findFirst({
       where: eq(users.id, id),
     });
-
-    if (!entityUser) {
-      throw new NotFoundException(`User with id ${id} not found.`);
-    }
-
-    return UserPersistenceMapper.toDomain(entityUser);
   }
 
-  // PG ONLY MAYBE?
   async create(user: UserModel): Promise<UserModel> {
     const toEntity = UserPersistenceMapper.toEntity(user);
 
@@ -39,6 +33,12 @@ export class UsersRepository implements UserRepositoryPort {
     });
 
     return UserPersistenceMapper.toDomain(created);
+  }
+
+  async getByEmail(email: string): Promise<UserModel | undefined> {
+    return this.db.query.users.findFirst({
+      where: eq(users.email, email),
+    });
   }
 
   async delete(id: number) {}

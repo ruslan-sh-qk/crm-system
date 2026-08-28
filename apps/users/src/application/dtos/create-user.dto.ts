@@ -1,4 +1,4 @@
-import { UserStatus } from '@domain/user.model';
+import { TUserStatus } from '@domain/user.model';
 import { IsBoolean, IsEmail, IsString } from 'class-validator';
 
 export class CreateUserDto {
@@ -13,7 +13,7 @@ export class CreateUserDto {
   name: string;
 
   @IsString()
-  status: UserStatus;
+  status: TUserStatus;
 
   @IsString()
   password: string;

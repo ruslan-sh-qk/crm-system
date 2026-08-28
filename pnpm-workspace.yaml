@@ -11,3 +11,5 @@ allowBuilds:
   msgpackr-extract: true
   nx: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@nestjs/microservices@12.0.1'

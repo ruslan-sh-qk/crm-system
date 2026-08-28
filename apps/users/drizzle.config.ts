@@ -1,5 +1,5 @@
 import { defineConfig } from 'drizzle-kit';
-import { getRequiredEnv } from '../../libs/shared/utils'; // TODO: should be changed to general approach
+import { getRequiredEnv } from '../../libs/shared/utils';
 
 function buildDatabaseUrl() {
   const host = getRequiredEnv('DB_HOST');

@@ -1,9 +1,11 @@
 import { TCreateUser, UserModelProps } from '@domain/user.types';
 
-export enum UserStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-}
+export const UserStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+} as const;
+
+export type TUserStatus = (typeof UserStatus)[keyof typeof UserStatus];
 
 export class UserModel {
   readonly id: string;
@@ -11,7 +13,7 @@ export class UserModel {
   readonly name: string;
   readonly confirmed: boolean;
   readonly password: string;
-  readonly status: keyof typeof UserStatus;
+  readonly status: TUserStatus;
   readonly createdAt: Date;
 
   private constructor(props: UserModelProps) {

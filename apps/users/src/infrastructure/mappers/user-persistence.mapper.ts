@@ -1,5 +1,5 @@
 import { UserModel } from '@domain/user.model';
-import { TUserEntity } from './users.schema';
+import { TUserEntity } from '@infrastructure/users.schema';
 
 export class UserPersistenceMapper {
   static toDomain(payload: TUserEntity): UserModel {
@@ -10,7 +10,7 @@ export class UserPersistenceMapper {
       name: payload.name,
       status: payload.status,
       createdAt: payload.createdAt,
-      password: '', // TODO: Update
+      password: payload.password,
     };
   }
 

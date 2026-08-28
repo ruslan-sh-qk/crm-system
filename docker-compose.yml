@@ -2,6 +2,11 @@ services:
   kafka:
     image: apache/kafka:4.3.0
     container_name: kafka
+    healthcheck:
+      test: [ "CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     ports:
       - '9092:9092' # host -> Kafka
     environment:
@@ -23,14 +28,28 @@ services:
 
     volumes:
       - kafka-data:/var/lib/kafka/data
+  
+  kafka-init:
+    image: apache/kafka:4.3.0
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKERS: kafka:9093
+    volumes:
+      - ./scripts/create-topics.sh:/create-topics.sh:ro
+    entrypoint: [ "/bin/sh", "/create-topics.sh" ]  
+    restart: "no"
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
     container_name: kafka-ui
     ports:
-      - '8080:8080'
+      - '8081:8080'
     depends_on:
-      - kafka
+      kafka-init:
+        condition: service_completed_successfully
     environment:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9093
