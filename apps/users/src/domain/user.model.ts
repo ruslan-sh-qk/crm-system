@@ -30,7 +30,7 @@ export class UserModel {
       id: crypto.randomUUID(),
       name,
       email,
-      status: UserStatus.ACTIVE,
+      status: UserStatus.INACTIVE,
       password,
       confirmed: false,
       createdAt: new Date(),
@@ -43,7 +43,7 @@ export class UserModel {
   }
 
   public updateStatus(status: TUserStatus): void {
-    if (this.status === UserStatus.ACTIVE) {
+    if (this.status === UserStatus.INACTIVE) {
       this.status = status;
     } else {
       throw new BadRequestException(`Current status is not supported`);
