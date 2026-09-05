@@ -1,8 +1,10 @@
-import { TCreateUser, UserModelProps } from '@domain/user.types';
+import { TCreateUserProps, TUserModelProps, TUserModelPublic } from '@domain/user.types';
+import { BadRequestException } from '@nestjs/common';
 
 export const UserStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
+  ARCHIVED: 'ARCHIVED',
 } as const;
 
 export type TUserStatus = (typeof UserStatus)[keyof typeof UserStatus];
@@ -12,24 +14,39 @@ export class UserModel {
   readonly email: string;
   readonly name: string;
   readonly confirmed: boolean;
-  readonly password: string;
-  readonly status: TUserStatus;
   readonly createdAt: Date;
+  readonly password: string;
 
-  private constructor(props: UserModelProps) {
+  public status: TUserStatus;
+
+  constructor(props: TUserModelProps) {
     Object.assign(this, props);
   }
 
-  static create(payload: TCreateUser): UserModel {
-    const { name, email, status, password, confirmed } = payload;
+  static create(payload: TCreateUserProps): UserModel {
+    const { name, email, password } = payload;
 
     return new UserModel({
       id: crypto.randomUUID(),
       name,
       email,
-      status,
+      status: UserStatus.ACTIVE,
       password,
-      confirmed,
+      confirmed: false,
+      createdAt: new Date(),
     });
+  }
+
+  toPublic(): TUserModelPublic {
+    const { password, ...rest } = this;
+    return rest;
+  }
+
+  public updateStatus(status: TUserStatus): void {
+    if (this.status === UserStatus.ACTIVE) {
+      this.status = status;
+    } else {
+      throw new BadRequestException(`Current status is not supported`);
+    }
   }
 }

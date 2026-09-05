@@ -1,12 +1,13 @@
-import { CreateUserDto } from '@application/dtos/create-user.dto';
+import { CreateDto } from '@application/dtos/create.dto';
 import { UserResponseDto } from '@application/dtos/user-response.dto';
 import { EVENT_BROKER_PORT } from '@application/ports/event-publisher.port';
 import { USER_REPOSITORY_PORT, UserRepositoryPort } from '@application/ports/user.repository.port';
+import { BadRequestException } from '@crm-system/shared-utils';
 import { UserModel } from '@domain/user.model';
 import { EventPublisherAdapter } from '@infrastructure/adapters/event-publisher-adapter.service';
 import { UserResponseMapper } from '@infrastructure/mappers/user-response.mapper';
 
-import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 
 @Injectable()
 export class CreateUseCase {
@@ -15,17 +16,17 @@ export class CreateUseCase {
     @Inject(EVENT_BROKER_PORT) private kafkaService: EventPublisherAdapter,
   ) {}
 
-  async execute(payload: CreateUserDto): Promise<UserResponseDto> {
-    const { name, email, confirmed, status, password } = payload;
+  async execute(payload: CreateDto): Promise<UserResponseDto> {
+    const { name, email, password } = payload;
 
     const user = await this.repository.getByEmail(email);
-    if (user) throw new HttpException('User already exists', HttpStatus.CONFLICT);
+    if (user) {
+      throw new BadRequestException('User already exists');
+    }
 
     const userModel = UserModel.create({
       name,
       email,
-      confirmed,
-      status,
       password,
     });
     const newUser = await this.repository.create(userModel);
@@ -36,6 +37,6 @@ export class CreateUseCase {
       email,
     });
 
-    return UserResponseMapper.toDTO(newUser);
+    return UserResponseMapper.entityToDTO(newUser);
   }
 }

@@ -52,7 +52,7 @@
       "options": {
         "targetName": "test"
       },
-      "exclude": ["apps/users-e2e/**/*"]
+      "exclude": ["apps/users-e2e/**/*", "apps/notifications-e2e/**/*"]
     }
   ],
   "targetDefaults": {

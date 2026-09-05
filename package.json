@@ -4,6 +4,7 @@
   "license": "MIT",
   "scripts": {
     "serve:users": "nx serve users",
+    "serve:notifications": "nx serve notifications",
     "format": "prettier --write .",
     "prepare": "husky"
   },

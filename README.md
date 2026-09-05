@@ -15,5 +15,5 @@ docker compose up -d
 #### Bootstrap Users
 
 ```sh
-pnpm run server:users
+pnpm run serve:users
 ```

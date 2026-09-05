@@ -12,6 +12,6 @@ export class GetByIdUseCase {
     if (!user) {
       throw new NotFoundException(`User with id ${id} not found`);
     }
-    return UserResponseMapper.toDTO(user);
+    return UserResponseMapper.entityToDTO(user);
   }
 }

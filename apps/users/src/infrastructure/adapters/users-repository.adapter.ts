@@ -2,7 +2,7 @@ import { UserRepositoryPort } from '@application/ports/user.repository.port';
 import { DB_CONNECTION } from '@crm-system/shared-utils';
 import { UserModel } from '@domain/user.model';
 import { UserPersistenceMapper } from '@infrastructure/mappers/user-persistence.mapper';
-import { TSchema, users } from '@infrastructure/users.schema';
+import { TSchema, TUserEntity, users } from '@infrastructure/users.schema';
 
 import { Inject, Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
@@ -13,13 +13,24 @@ import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 export class UsersRepositoryAdapter implements UserRepositoryPort {
   constructor(@Inject(DB_CONNECTION) private readonly db: NodePgDatabase<TSchema>) {}
 
-  async getById(id: string): Promise<UserModel | undefined> {
+  async getAll(): Promise<TUserEntity[]> {
+    return this.db.query.users.findMany();
+  }
+
+  async updateOne(id: string, user: TUserEntity): Promise<void> {
+    await this.db
+      .update(users)
+      .set({ name: user.name, email: user.email, status: user.status })
+      .where(eq(users.id, id));
+  }
+
+  async getById(id: string): Promise<TUserEntity | undefined> {
     return this.db.query.users.findFirst({
       where: eq(users.id, id),
     });
   }
 
-  async create(user: UserModel): Promise<UserModel> {
+  async create(user: UserModel): Promise<TUserEntity> {
     const toEntity = UserPersistenceMapper.toEntity(user);
 
     const [created] = await this.db.insert(users).values(toEntity).returning({
@@ -32,10 +43,10 @@ export class UsersRepositoryAdapter implements UserRepositoryPort {
       createdAt: users.createdAt,
     });
 
-    return UserPersistenceMapper.toDomain(created);
+    return created;
   }
 
-  async getByEmail(email: string): Promise<UserModel | undefined> {
+  async getByEmail(email: string): Promise<TUserEntity | undefined> {
     return this.db.query.users.findFirst({
       where: eq(users.email, email),
     });

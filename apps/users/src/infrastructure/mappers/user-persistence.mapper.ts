@@ -3,7 +3,7 @@ import { TUserEntity } from '@infrastructure/users.schema';
 
 export class UserPersistenceMapper {
   static toDomain(payload: TUserEntity): UserModel {
-    return {
+    return new UserModel({
       id: payload.id,
       email: payload.email,
       confirmed: payload.confirmed,
@@ -11,7 +11,7 @@ export class UserPersistenceMapper {
       status: payload.status,
       createdAt: payload.createdAt,
       password: payload.password,
-    };
+    });
   }
 
   static toEntity(payload: UserModel): TUserEntity {

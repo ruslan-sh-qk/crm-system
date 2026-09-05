@@ -1,0 +1,40 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../dist/apps/users",
+    "types": ["node"],
+    "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "target": "es2021",
+    "baseUrl": "../..",
+    "paths": {
+      "@crm-system/kafka": ["libs/kafka/src/index.ts"],
+      "@crm-system/redis": ["libs/redis/src/index.ts"],
+      "@crm-system/queue": ["libs/queue/src/index.ts"],
+      "@crm-system/database": ["libs/database/src/index.ts"],
+      "@crm-system/shared-utils": ["libs/shared/utils/src/index.ts"],
+
+      "@application/*": ["apps/users/src/application/*"],
+      "@domain/*": ["apps/users/src/domain/*"],
+      "@infrastructure/*": ["apps/users/src/infrastructure/*"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "out-tsc",
+    "dist",
+    "jest.config.ts",
+    "jest.config.cts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "eslint.config.js",
+    "eslint.config.cjs",
+    "eslint.config.mjs"
+  ],
+  "references": [
+    {
+      "path": "../../libs/kafka/tsconfig.lib.json"
+    }
+  ]
+}

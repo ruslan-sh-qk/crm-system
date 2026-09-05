@@ -1,4 +1,4 @@
-import { ErrorInterceptor } from '@crm-system/shared-utils';
+import { ErrorInterceptor, validationExceptionFactory } from '@crm-system/shared-utils';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
@@ -14,6 +14,7 @@ async function bootstrap() {
     new ValidationPipe({
       whitelist: true,
       transform: false,
+      exceptionFactory: validationExceptionFactory,
     }),
   );
 
