@@ -13,8 +13,8 @@ function buildDatabaseUrl() {
 
 export default defineConfig({
   dialect: 'postgresql',
-  schema: './src/adapters/outbound/persistence/drizzle/users.schema.ts',
-  out: './src/adapters/outbound/persistence/migrations',
+  schema: ['./src/infrastructure/users.schema.ts', './src/infrastructure/outbox.schema.ts'],
+  out: './src/infrastructure/migrations/',
   dbCredentials: {
     url: buildDatabaseUrl(),
   },

@@ -1,11 +1,10 @@
 export type TUserCreatedEvent = {
   id: string;
-  email: string;
-  name: string;
+  payload: unknown;
 };
 
 export abstract class EventPublisherPort {
-  abstract emitUserCreated(user: TUserCreatedEvent): void;
+  abstract emit(user: TUserCreatedEvent, pattern: string): void;
 }
 
 export const EVENT_BROKER_PORT = Symbol(EventPublisherPort.name);

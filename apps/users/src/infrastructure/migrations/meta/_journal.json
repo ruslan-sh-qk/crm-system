@@ -8,6 +8,34 @@
       "when": 1785680005803,
       "tag": "0000_fresh_kang",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792077892213,
+      "tag": "0001_unique_triton",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792079557162,
+      "tag": "0002_yellow_blue_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792079581086,
+      "tag": "0003_mean_silvermane",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792079655309,
+      "tag": "0004_broken_solo",
+      "breakpoints": true
     }
   ]
 }

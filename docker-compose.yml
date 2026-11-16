@@ -3,7 +3,11 @@ services:
     image: apache/kafka:4.3.0
     container_name: kafka
     healthcheck:
-      test: [ "CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1" ]
+      test:
+        [
+          'CMD-SHELL',
+          '/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1',
+        ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -28,7 +32,7 @@ services:
 
     volumes:
       - kafka-data:/var/lib/kafka/data
-  
+
   kafka-init:
     image: apache/kafka:4.3.0
     container_name: kafka-init
@@ -39,8 +43,8 @@ services:
       KAFKA_BROKERS: kafka:9093
     volumes:
       - ./scripts/create-topics.sh:/create-topics.sh:ro
-    entrypoint: [ "/bin/sh", "/create-topics.sh" ]  
-    restart: "no"
+    entrypoint: ['/bin/sh', '/create-topics.sh']
+    restart: 'no'
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -57,10 +61,10 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - '6379:6379'   
-      
+      - '6379:6379'
+
 include:
-  - docker-compose.dbs.yml    
+  - docker-compose.dbs.yml
 
 volumes:
   kafka-data:

@@ -9,7 +9,7 @@ export class CommonErrorStrategy implements IExceptionStrategy {
   constructor(private exception: HttpException) {
     this.message = exception.message;
     this.stack = exception.stack;
-    this.statusCode = exception.getStatus();
+    this.statusCode = exception?.getStatus() || 500;
   }
 
   buildResponse() {

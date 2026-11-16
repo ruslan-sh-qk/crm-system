@@ -41,6 +41,9 @@
     },
     {
       "path": "../../libs/shared/utils/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/queue/tsconfig.lib.json"
     }
   ]
 }
