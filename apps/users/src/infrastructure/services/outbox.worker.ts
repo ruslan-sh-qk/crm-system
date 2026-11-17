@@ -38,8 +38,9 @@ export class OutBoxWorker extends WorkerHost {
       return;
     }
 
-    this.eventPublisher.emit(
+    await this.eventPublisher.emit(
       {
+        eventId: event.id,
         id: event.aggregateId,
         payload: event.payload,
       },
@@ -48,7 +49,6 @@ export class OutBoxWorker extends WorkerHost {
 
     await this.outBoxRepositoryAdapter.setPendingToDone(event.id);
     this.logger.log(`Event for aggregate id: ${event.aggregateId} is sent to publisher`);
-
     this.logger.log(`Processing ${job.name}`);
   }
 }

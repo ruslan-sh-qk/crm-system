@@ -1,11 +1,11 @@
 import { ErrorInterceptor, validationExceptionFactory } from '@crm-system/shared-utils';
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { ConsoleLogger, Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
 import { UsersModule } from './users.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(UsersModule);
+  const app = await NestFactory.create(UsersModule, { logger: new ConsoleLogger({ prefix: 'Notifications' }) });
   const globalPrefix = 'api/v1';
 
   app.useGlobalInterceptors(new ErrorInterceptor());

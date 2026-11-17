@@ -6,6 +6,11 @@ module.exports = {
     alias: {
       '@crm-system/kafka': join(__dirname, '../../libs/kafka/src/index.ts'),
       '@crm-system/shared-utils': join(__dirname, '../../libs/shared/utils/src/index.ts'),
+      '@crm-system/database': join(__dirname, '../../libs/database/src/index.ts'),
+
+      '@application': join(__dirname, 'src/application'),
+      '@domain': join(__dirname, 'src/domain'),
+      '@infrastructure': join(__dirname, 'src/infrastructure'),
     },
   },
   output: {

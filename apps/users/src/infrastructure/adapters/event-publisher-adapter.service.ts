@@ -7,7 +7,7 @@ import { ClientKafka } from '@nestjs/microservices';
 export class EventPublisherAdapter implements EventPublisherPort {
   constructor(@Inject(KAFKA_SERVICE) private client: ClientKafka) {}
 
-  emit(payload: TUserCreatedEvent, pattern: string): void {
+  async emit(payload: TUserCreatedEvent, pattern: string): Promise<void> {
     this.client.emit(pattern, payload);
   }
 }

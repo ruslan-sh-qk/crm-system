@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "serve:users": "docker compose up -d && nx serve users",
+    "infra:up": "docker compose up -d --wait",
+    "run:dev": "pnpm infra:up && nx run-many -t serve users notifications",
+    "serve:users": "nx serve users",
     "serve:notifications": "nx serve notifications",
     "format": "prettier --write .",
     "prepare": "husky"

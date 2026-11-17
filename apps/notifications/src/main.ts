@@ -1,10 +1,10 @@
-import { Logger } from '@nestjs/common';
+import { ConsoleLogger, Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { NotificationsModule } from './notifications.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(NotificationsModule);
+  const app = await NestFactory.create(NotificationsModule, { logger: new ConsoleLogger({ prefix: 'Notifications' }) });
   const globalPrefix = 'api';
   app.setGlobalPrefix(globalPrefix);
 
