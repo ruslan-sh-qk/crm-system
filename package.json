@@ -2,13 +2,15 @@
   "name": "@crm-system/source",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "pnpm@11.8.0",
   "scripts": {
     "infra:up": "docker compose up -d --wait",
     "run:dev": "pnpm infra:up && nx run-many -t serve users notifications",
     "serve:users": "nx serve users",
     "serve:notifications": "nx serve notifications",
     "format": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "jest"
   },
   "lint-staged": {
     "*.{ts,js,json}": "prettier --write"
